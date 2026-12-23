@@ -116,9 +116,10 @@ def rewrite(recording: str, keep_title: bool = True) -> dict:
 
 
 def clock(value: float, comma: bool = False) -> str:
-    whole = int(value)
     if comma:
-        return f"{whole // 3600:02}:{whole // 60 % 60:02}:{whole % 60:02},{int(round((value - whole) * 1000)) % 1000:03}"
+        whole, thousandths = divmod(round(value * 1000), 1000)
+        return f"{whole // 3600:02}:{whole // 60 % 60:02}:{whole % 60:02},{thousandths:03}"
+    whole = int(value)
     return f"{whole // 3600}:{whole // 60 % 60:02}:{whole % 60:02}" if whole >= 3600 else f"{whole // 60}:{whole % 60:02}"
 
 
