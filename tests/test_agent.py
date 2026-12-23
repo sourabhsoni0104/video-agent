@@ -90,6 +90,8 @@ class CutTests(unittest.TestCase):
                 "tasks": [{"text": "Write", "owner": "Asha", "due": "", "line": 2, "done": True}], "questions": []}}
         self.assertIn("- [x] Write, Asha (0:10)", library.markdown(item))
         self.assertIn("00:00:05,000 --> 00:00:09,000", library.subtitles(item))
+        self.assertEqual(library.clock(1.9996, True), "00:00:02,000")
+        self.assertEqual(library.clock(3599.9999, True), "01:00:00,000")
 
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg is not installed")
